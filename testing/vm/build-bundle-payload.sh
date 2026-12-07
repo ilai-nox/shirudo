@@ -143,7 +143,7 @@ if swtpm="$(command -v swtpm)"; then
 	install -m 0755 "$swtpm" "$TMP_DIR/test-helpers/swtpm/"
 	while IFS= read -r lib; do
 		install -m 0644 "$lib" "$TMP_DIR/test-helpers/swtpm/"
-	done < <(ldd "$swtpm" | awk '/libtpms|libswtpm/ { print $3 }')
+	done < <(ldd "$swtpm" | awk '/libtpms|libswtpm|libjson-glib/ { print $3 }')
 fi
 
 wait_fixture_jobs()
